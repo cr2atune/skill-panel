@@ -332,7 +332,8 @@ export const register: Register = on => {
     const ui = $.ui.resolve(e)
     const { Box, Text, Button } = ui
     // The terminal draws no Svg: there the mark is plain coloured text.
-    const Svg = 'Svg' in ui ? ui.Svg : undefined
+    // A terminal leaves a picture blank, so there the marks are written as text.
+    const Svg = 'Svg' in ui && e.surface !== 'terminal' ? ui.Svg : undefined
     const rows = await read($, skills)
     const map = await read($, info)
     const msg = await read($, note)
@@ -399,7 +400,7 @@ export const register: Register = on => {
               : r.isManual
                 ? ['manual', '#e0a040', MANUAL_PILL]
                 : ['auto', '#4caf50', AUTO_PILL]
-            return Svg ? <Svg source={svg} alt={word} width={MARK_WIDTH} height={16} /> : <Text color={color}>({word})</Text>
+            return Svg ? <Svg source={svg} alt={word} width={MARK_WIDTH} height={16} /> : <Text color={color}>({word}) </Text>
           })()}
           {/* A fixed two-cell slot, so the name never moves: a starred skill shows its star,
               any other shows an empty one while the pointer is on its row. */}

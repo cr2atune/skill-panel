@@ -161,3 +161,21 @@ test('the desktop app\'s language wins over the others', async ($, on) => {
   expect((await ui.find({ type: 'Button', key: 'refresh' }))?.text).toBe('Refresh')
   await ui.unmount()
 })
+
+test('terminal: the pane draws, with text marks in place of pictures', async ($, on) => {
+  stub(on, 'English', {
+    'info-v2-en': {
+      docx: { group: 'docs', line: 'Makes and edits Word files', d: 'Word files' },
+      'my-shorts': { group: 'video', line: 'Makes shorts', d: 'Make shorts' },
+    },
+  })
+  on('model.complete', () => ({ value: { isAnswered: false, reason: 'empty-reply' } }))
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await new Promise(r => (globalThis as any).setTimeout(r, 50))
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect((await ui.find({ type: 'Text', text: /My skills/ }))?.text).toBe('▼ 📝 My skills (1)')
+  // No pictures here: the mark is the word itself.
+  expect(await ui.findAll({ type: 'Svg' })).toEqual([])
+  expect((await ui.find({ type: 'Text', text: /^\(manual\)/ }))?.text).toBe('(manual) ')
+  await ui.unmount()
+})
