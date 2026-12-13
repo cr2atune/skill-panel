@@ -51,6 +51,14 @@ claude plugin install skill-panel --marketplace cr2atune/skill-panel
 2. 닫았다면 입력창에 `/skill-panel` 을 입력하면 다시 열립니다.
 3. 묶음 이름(▶)을 눌러 펼치고, 스킬 이름을 누르세요.
 
+### 터미널에서 쓸 때
+
+터미널에서 Claude Code를 실행해도 대화 옆에 패널이 나옵니다. 데스크톱 앱과 다른 점은 이렇습니다.
+
+- auto / manual / enable / disable 표시가 둥근 그림 대신 `(auto)` 처럼 글자로 나옵니다.
+- 터미널은 마우스를 올리는 동작이 없어서, 즐겨찾기 별(☆)이 늘 보입니다. 눌러서 추가·삭제합니다.
+- 마우스를 올리면 뜨는 설명 상자는 데스크톱 앱에서만 볼 수 있습니다.
+
 ## 끄기 · 지우기
 
 - 잠시 끄기: `/plugin` → skill-panel → **Disable**
@@ -105,6 +113,14 @@ In the Claude desktop app (where `/plugin` does not run): click **+** next to th
 ## Use
 
 The panel opens on the right when a session starts. Closed it? Type `/skill-panel`.
+
+### In the terminal
+
+The panel also opens beside the conversation when you run Claude Code in a terminal. The differences from the desktop app:
+
+- The auto / manual / enable / disable tags are drawn as text, like `(auto)`.
+- A terminal has no hover, so the favorite star (☆) is always shown. Click it to add or remove a favorite.
+- The hover summaries are only available in the desktop app.
 
 ## Turn off / remove
 
