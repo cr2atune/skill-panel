@@ -5,28 +5,7 @@
 
 [English below](#english)
 
-```
- 스킬 목록                                  [새로고침]
- 170개 · 마우스를 올리면 설명, 누르면 입력창에 넣기
-
- ▼ ★ 즐겨찾기 (2)
-     (auto)   ★ /docx
-     (manual) ★ /shopping-shorts
- ▼ 📝 내가 만든 스킬 (3)
-     (auto)   ☆ /status-band      ← 마우스를 올리면 ☆ 이 나타남
-              ╭─────────────────────────────────────╮
-              │ /status-band                        │
-              │ 입력창 위에 작업 상태 띠를 보여 줍니다 │
-              ╰─────────────────────────────────────╯
-     (manual)   /sync-guidelines
- ▶ 영상·쇼츠 (10)
- ▶ 디자인·UI (11)
- ▶ 마케팅 (50)
- ▶ 문서·파일 (13)
- ...
- ▶ 플러그인(ON) (13)
- ▶ 플러그인(OFF) (1)
-```
+<img src="images/ko.png" alt="한국어 패널 화면: 묶음별 스킬 목록과 마우스를 올렸을 때 뜨는 설명 상자" width="360">
 
 ## 이런 분께 좋아요
 
@@ -91,6 +70,8 @@ claude plugin install skill-panel --marketplace cr2atune/skill-panel
 
 **A side panel for Claude that lists every skill you have, at a glance.**
 No need to remember skill names: find one, click it, and `/skill-name` is put in the prompt box.
+
+<img src="images/en.png" alt="Panel in English: skills grouped by topic, with the hover card showing a summary" width="360">
 
 ## What it does
 
