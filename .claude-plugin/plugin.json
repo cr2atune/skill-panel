@@ -1,0 +1,1 @@
+{ "name": "skill-panel", "version": "0.1.0", "description": "오른쪽 패널에 설치된 스킬 목록을 묶어서 보여 주고, 클릭하면 입력창에 /스킬명 을 넣어 줍니다", "types": "./types/index.d.ts" }

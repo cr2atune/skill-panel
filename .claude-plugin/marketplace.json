@@ -1,0 +1,5 @@
+{
+  "name": "skill-panel",
+  "owner": { "name": "cr2atune" },
+  "plugins": [{ "name": "skill-panel", "source": "./" }]
+}
