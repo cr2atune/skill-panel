@@ -391,7 +391,7 @@ export const register: Register = on => {
 
     const row = (r: SkillRow, g: string) => (
       <Box key={`r-${g}-${r.name}`} flexDirection="column" marginLeft={2}>
-        <Box flexDirection="row" alignItems="center">
+        <Box flexDirection="row" alignItems={e.surface === 'terminal' ? 'flex-start' : 'center'}>
           {/* A small rounded outline at the text's own size; no fill, so the chat's background shows. */}
           {/* Skills: off (its plugin is off), manual (typed only) or auto. Plugins use enable/disable. */}
           {(() => {
@@ -400,22 +400,36 @@ export const register: Register = on => {
               : r.isManual
                 ? ['manual', '#e0a040', MANUAL_PILL]
                 : ['auto', '#4caf50', AUTO_PILL]
-            return Svg ? <Svg source={svg} alt={word} width={MARK_WIDTH} height={16} /> : <Text color={color}>({word}) </Text>
+            return Svg ? <Svg source={svg} alt={word} width={MARK_WIDTH} height={16} /> : <Box flexShrink={0}><Text color={color}>({word}) </Text></Box>
           })()}
           {/* A fixed two-cell slot, so the name never moves: a starred skill shows its star,
-              any other shows an empty one while the pointer is on its row. */}
-          <Box width={2}>
-            <Box {...(favs.includes(r.name) ? {} : { display: 'none' as const, hover: { display: 'flex' as const } })}>
-              <Button
-                key={`fav-${g}-${r.name}`}
-                plain
-                label={favs.includes(r.name) ? w.favRemove : w.favAdd}
-                onPress={() => toggleFavorite($, r.name)}
-              >
-                <Text color="#ffd966">{favs.includes(r.name) ? '★' : '☆'}</Text>
-              </Button>
+              any other shows an empty one while the pointer is on its row. A terminal may
+              have no pointer, so there the empty star is always drawn, reachable by Tab. */}
+          {e.surface === 'terminal' ? (
+            // Terminals draw the star two cells wide but count it as one, so only its
+            // left half took a press; the space inside the button covers the right half.
+            <Button
+              key={`fav-${g}-${r.name}`}
+              plain
+              label={favs.includes(r.name) ? w.favRemove : w.favAdd}
+              onPress={() => toggleFavorite($, r.name)}
+            >
+              <Text color="#ffd966">{favs.includes(r.name) ? '★ ' : '☆ '}</Text>
+            </Button>
+          ) : (
+            <Box width={2}>
+              <Box {...(favs.includes(r.name) ? {} : { display: 'none' as const, hover: { display: 'flex' as const } })}>
+                <Button
+                  key={`fav-${g}-${r.name}`}
+                  plain
+                  label={favs.includes(r.name) ? w.favRemove : w.favAdd}
+                  onPress={() => toggleFavorite($, r.name)}
+                >
+                  <Text color="#ffd966">{favs.includes(r.name) ? '★' : '☆'}</Text>
+                </Button>
+              </Box>
             </Box>
-          </Box>
+          )}
           <Button key={`go-${g}-${r.name}`} plain onPress={() => insert($, typed(r.name))}>
             /{typed(r.name)}
           </Button>

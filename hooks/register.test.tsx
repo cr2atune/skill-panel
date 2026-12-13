@@ -177,5 +177,8 @@ test('terminal: the pane draws, with text marks in place of pictures', async ($,
   // No pictures here: the mark is the word itself.
   expect(await ui.findAll({ type: 'Svg' })).toEqual([])
   expect((await ui.find({ type: 'Text', text: /^\(manual\)/ }))?.text).toBe('(manual) ')
+  // With no pointer to reveal it, the empty star is always there and stars the skill.
+  await ui.press({ key: 'fav-mine-my-shorts' })
+  expect((await ui.find({ type: 'Button', key: 'go-fav-my-shorts' }))).not.toBe(undefined)
   await ui.unmount()
 })
